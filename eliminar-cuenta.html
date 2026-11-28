@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src https://sir-edwards-quiz-api.sir-edwards-quiz.workers.dev https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Eliminar tu cuenta · Sir Edwards Quiz</title>
+<meta name="description" content="Elimina tu cuenta de Sir Edwards Quiz desde el navegador, sin instalar la aplicación.">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#070c18;--card:#101a2e;--ink:#f1eadf;--sub:#a3acc0;--line:#243252;--gold:#cfab5a;--bad:#e07a6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:28px 18px 56px}
+main{max-width:640px;margin:0 auto}
+h1{font:700 28px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+.lema{color:var(--sub);margin:0 0 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 16px}
+h2{font:700 20px/1.25 Georgia,serif;color:var(--gold);margin:0 0 8px}
+p,li{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}
+a{color:var(--gold)}
+button{font:600 16px/1.2 system-ui,sans-serif;border-radius:999px;padding:12px 20px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin:6px 8px 0 0}
+button.peligro{background:var(--bad);border-color:var(--bad);color:#1a0906}
+button:disabled{opacity:.5;cursor:default}
+label{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+.cuenta{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 8px;word-break:break-word}
+#aviso{min-height:1.6em;color:var(--gold)}
+#google{min-height:44px}
+[hidden]{display:none!important}
+h2[tabindex="-1"]:focus{outline:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Eliminar tu cuenta de Sir Edwards Quiz</h1>
+<p class="lema">Desde el navegador, sin instalar la aplicación. La eliminación no se puede deshacer.</p>
+
+<section id="paso-identificar" aria-labelledby="t-identificar">
+<h2 id="t-identificar">1. Identifícate</h2>
+<p>Entra con la misma cuenta de Google con la que juegas. Aquí no se crea ninguna cuenta: si no existe, se te dirá.</p>
+<div id="google"></div>
+<button type="button" id="reintentar" hidden>Reintentar</button>
+</section>
+
+<section id="paso-confirmar" aria-labelledby="t-confirmar" hidden>
+<h2 id="t-confirmar" tabindex="-1">2. Confirma</h2>
+<p>Se va a eliminar esta cuenta:</p>
+<div class="cuenta"><strong id="nombre"></strong><br>ID de jugador: <span id="identificador"></span></div>
+<label><input type="checkbox" id="entiendo"><span>Entiendo que se borrarán mi cuenta y mi progreso, y que no se puede deshacer.</span></label>
+<button type="button" class="peligro" id="eliminar" disabled>Eliminar mi cuenta</button>
+<button type="button" id="otra">No es esta cuenta</button>
+</section>
+
+<section id="paso-hecho" aria-labelledby="t-hecho" hidden>
+<h2 id="t-hecho" tabindex="-1">Cuenta eliminada</h2>
+<p id="resultado-local"></p>
+<p>No vuelvas a entrar en el juego con esa cuenta de Google si no quieres crear una cuenta nueva y vacía.</p>
+</section>
+
+<p id="aviso" role="status" aria-live="polite"></p>
+
+<section>
+<h2>Qué se elimina</h2>
+<ul>
+<li>Tu cuenta y su vínculo con Google, tu nombre de jugador y tu avatar.</li>
+<li>Tu progreso, logros, estadísticas, ELO e historial.</li>
+<li>Tus amistades, solicitudes, invitaciones, enlaces y avisos.</li>
+</ul>
+<h2>Qué se conserva</h2>
+<ul>
+<li>Las partidas que compartiste con otras personas (puntuaciones, puestos, respuestas, tiempos y fechas) y los resultados que consiguieron en ellas. Tu identificador se sustituye en cada partida por otro distinto y aparecerás como «Jugador eliminado».</li>
+<li>Durante un plazo limitado, una huella técnica de tu identificador para no recuperar la cuenta si hubiera que restaurar una copia de seguridad. Esas copias de recuperación caducan pasado un tiempo.</li>
+</ul>
+</section>
+
+<section>
+<h2>Si no puedes entrar</h2>
+<ol>
+<li>Si aún tienes la sesión abierta en algún dispositivo, elimina la cuenta desde <strong>Ajustes → Cuenta → Eliminar mi cuenta online</strong>.</li>
+<li>Si no, recupera el acceso a tu cuenta de Google y vuelve a esta página.</li>
+<li>Para cualquier otro caso, escribe a <a href="mailto:siredwardsquiz@gmail.com">siredwardsquiz@gmail.com</a>. No envíes contraseñas, códigos ni documentos de identidad. Tu identificador y tu nombre de jugador los ven otras personas, así que por sí solos no demuestran que la cuenta sea tuya: sin forma de comprobarlo no podemos borrarla.</li>
+</ol>
+</section>
+</main>
+<script src="eliminar-cuenta-limpieza.js"></script>
+<script src="eliminar-cuenta.js"></script>
+</body>
+</html>
