@@ -50,18 +50,83 @@ th { color: var(--gold); font-weight: 700; }
 footer { margin-top: 48px; border-top: 1px solid var(--line); padding: 24px 0 40px; text-align: center; font-size: 15px; color: var(--sub); }
 footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 10px; }
 
-/* Páginas legales: columna de lectura. */
-.legal { width: min(100% - 36px, 720px); margin: 0 auto; padding-top: 22px; }
-.volver { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
-.volver img { width: 40px; height: auto; }
-.legal h1 { font-size: clamp(30px, 8vw, 42px); margin: 22px 0 14px; }
-.legal h2 { font-size: 22px; color: var(--gold); margin: 30px 0 8px; }
-.legal h3 { font-size: 18px; margin: 20px 0 6px; }
-.legal ul { padding-left: 22px; }
-.legal li { margin-bottom: 6px; }
 mark.pendiente { background: rgba(232, 200, 116, .18); color: var(--gold); border: 1px dashed var(--gold-line); border-radius: 6px; padding: 0 5px; }
-.legal { overflow-wrap: anywhere; }
-.legal table { overflow-wrap: normal; }
 .tabla:focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px; }
 footer a { display: inline-block; padding: 4px 0; }
 @media (max-width: 520px) { th, td { padding: 9px 8px; font-size: 14px; } }
+
+/* ---- Documentos (privacidad, términos y eliminación de cuenta): todo acotado a body.doc ---------------------------- */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body.doc { font-size: 16.5px; line-height: 1.7; padding: 0 18px; overflow-wrap: anywhere; }
+.doc .marca { text-align: center; padding: 22px 0 0; }
+.doc .marca a { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 10px; text-decoration: none; font: 700 12px/1.4 'Inter', system-ui, sans-serif; letter-spacing: 3px; text-transform: uppercase; }
+.doc .marca img { width: 52px; height: auto; }
+.doc main, .doc footer.enlaces { width: 100%; max-width: 680px; margin-left: auto; margin-right: auto; }
+.doc h1 { font-size: clamp(28px, 7.6vw, 38px); text-align: center; text-wrap: balance; overflow-wrap: normal; margin: 16px 0 0; }
+.doc h1::after { content: ''; display: block; width: 120px; height: 1px; margin: 16px auto; background: linear-gradient(90deg, transparent, var(--gold-line), transparent); }
+.doc .fecha { margin: -6px 0 18px; text-align: center; font-size: 13.5px; color: var(--sub); }
+.doc .intro { margin: 0 4px 24px; color: #d3d7e2; }
+.doc .ficha { background: var(--card); border: 1px solid rgba(201, 153, 46, .55); border-radius: 18px; padding: 22px 20px; margin: 0 0 16px; scroll-margin-top: 12px; }
+.doc h2 { font-size: 21px; line-height: 1.3; color: var(--gold); margin: 0 0 14px; }
+.doc h2:not(:first-child) { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.doc h3 { font-size: 17.5px; line-height: 1.35; color: var(--gold); margin: 24px 0 10px; }
+.doc p { margin: 0 0 14px; }
+.doc ul, .doc ol { list-style: none; margin: 0 0 14px; padding: 0; }
+.doc li { position: relative; padding-left: 22px; margin: 0 0 12px; }
+.doc ul li::before { content: ''; position: absolute; left: 3px; top: .66em; width: 6px; height: 6px; background: var(--gold-line); transform: rotate(45deg); }
+.doc strong { color: #fff6e0; }
+.doc .ficha > :last-child, .doc .intro > :last-child, .doc li:last-child { margin-bottom: 0; }
+
+.doc .indice { margin: 0 0 20px; border: 1px solid var(--gold-line); border-radius: 18px; scroll-margin-top: 12px; }
+.doc .indice summary { min-height: 52px; padding: 13px 20px; cursor: pointer; font: 700 18px/1.4 'Playfair Display', Georgia, serif; color: var(--gold); }
+.doc .indice summary:focus-visible, .doc .subir:focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px; }
+.doc .indice ul { margin: 0; padding: 0 20px 10px; }
+.doc .indice li { margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.doc .indice li::before { content: none; }
+.doc .indice a { display: block; padding: 11px 2px; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.doc .indice a:hover { color: var(--gold); }
+.doc .subir { position: fixed; right: 14px; bottom: 14px; padding: 10px 16px; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--bg); box-shadow: 0 6px 18px rgba(0, 0, 0, .45); font: 700 14px/1.2 'Inter', system-ui, sans-serif; text-decoration: none; }
+
+.doc .tabla { overflow-x: auto; margin: 0 0 14px; }
+.doc table { margin: 0; font-size: 15px; line-height: 1.55; overflow-wrap: normal; }
+@media (max-width: 600px) {
+  .doc table, .doc tbody, .doc tr, .doc tbody th, .doc td { display: block; }
+  .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .doc tr { margin: 0 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13, 18, 32, .6); }
+  .doc tr:last-child { margin-bottom: 0; }
+  .doc tbody th, .doc td { padding: 0; border: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .doc td { margin-top: 10px; }
+  .doc td::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--sub); }
+}
+
+.doc footer.enlaces { margin-top: 32px; padding: 20px 0 72px; }
+.doc footer.enlaces nav { gap: 6px 22px; margin: 0; }
+.doc footer.enlaces a[aria-current] { color: var(--ink); text-decoration: none; font-weight: 700; }
+
+/* ---- Eliminación de cuenta ---- */
+.baja .entradilla, .baja .lema { max-width: 44ch; margin: 0 auto 26px; text-align: center; text-wrap: balance; font: 400 16.5px/1.55 'Inter', system-ui, sans-serif; color: #d3d7e2; }
+.baja main, .baja footer.enlaces { max-width: 620px; }
+.baja .paso { border-color: var(--gold-line); box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgba(201, 153, 46, .3); }
+.baja h2[tabindex="-1"]:focus { outline: none; }
+.baja ol { counter-reset: paso; }
+.baja ol + p { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.baja ol li { counter-increment: paso; padding-left: 36px; }
+.baja ol li::before { content: counter(paso); position: absolute; left: 0; top: .1em; width: 24px; height: 24px; border: 1px solid var(--gold-line); border-radius: 50%; color: var(--gold); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }
+.baja #google { display: flex; justify-content: center; min-height: 44px; margin-top: 18px; }
+.baja #google iframe { color-scheme: light; } /* sin esto, el botón de Google sale sobre un recuadro blanco */
+.baja button { display: block; width: 100%; min-height: 52px; margin: 12px 0 0; padding: 13px 20px; border: 1px solid var(--gold-line); border-radius: 14px; background: transparent; color: var(--gold); font: 700 16px/1.25 'Inter', system-ui, sans-serif; cursor: pointer; }
+.baja button.peligro { margin-top: 18px; background: #b23a2e; border-color: #e07a6b; color: #fff; }
+.baja button.peligro:disabled { background: rgba(178, 58, 46, .14); border-color: rgba(224, 122, 107, .55); color: #e6a79e; }
+.baja button:disabled { cursor: default; }
+.baja button:not(.peligro):disabled { opacity: .5; }
+.baja button:focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px; }
+.baja .cuenta { margin: 0 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13, 18, 32, .6); }
+.baja .cuenta strong { font: 700 20px/1.4 'Playfair Display', Georgia, serif; }
+.baja label { display: flex; gap: 12px; align-items: flex-start; margin: 0; }
+.baja input[type=checkbox] { width: 22px; height: 22px; flex: none; margin: 2px 0 0; accent-color: var(--gold-line); }
+.baja #aviso { margin: 0 0 16px; text-align: center; color: var(--gold); }
+.baja #aviso:not(:empty) { padding: 12px 16px; border: 1px dashed var(--gold-line); border-radius: 12px; }
+.baja .plazos { margin: 22px 0 0; text-align: center; font-size: 15px; color: var(--sub); }
+.baja [hidden] { display: none !important; }
+@media (max-width: 360px) { body.doc { padding: 0 14px; } .doc .ficha { padding: 18px 14px; } .doc li a[href^='mailto:'] { font-size: .9em; } }
